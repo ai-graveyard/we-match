@@ -85,7 +85,7 @@ function createProvider(): MailProvider {
   if (name === "resend") {
     return new ResendMailProvider(
       requireEnv("RESEND_API_KEY"),
-      // 发信人须是已在 Resend 验证过的域名，如 "We Match <noreply@wematch.v2ai.org>"
+      // 发信人须是已在 Resend 验证过的域名，如 "We Match <noreply@example.com>"
       requireEnv("MAIL_FROM"),
     );
   }

@@ -1,6 +1,6 @@
 # We Match API v1 参考
 
-- Base URL：`$WEMATCH_BASE_URL`（默认官方站点 `https://wematch.v2ai.org`），所有路径前缀 `/api/v1`
+- Base URL：`$WEMATCH_BASE_URL`（默认演示地址 `https://demo.v2ai.org/wematch`）。在此地址后追加 `/api/v1` 和端点路径。
 - 鉴权：每个请求带 `Authorization: Bearer <API Key>`，Key 以 `wm_` 开头。**只有 `/auth/*` 两个端点不需要 Key**——用户此刻还没有账号
 - 请求/响应均为 JSON；时间为 ISO 8601 字符串。错误文案使用请求语言，调用方应按 `code` 判断，不匹配固定中文字符串
 - Key 明文只在创建时返回，服务器保存哈希；每人最多 3 把，网页列表无法重新显示原 Key
@@ -92,7 +92,7 @@
 curl -s -X PATCH -H "Authorization: Bearer $WEMATCH_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"fieldVisibility": {"email": "orgs", "wechat": "hidden"}}' \
-  "$BASE/api/v1/me/card"
+  "${WEMATCH_BASE_URL:-https://demo.v2ai.org/wematch}/api/v1/me/card"
 ```
 
 响应：`{ "card": {同 GET /me}, "warning": "..."|null }`。`warning` 非空时必须转告用户（如：改完后开放需求的受众已看不到任何联系方式）。

@@ -1,4 +1,5 @@
 export const BRAND_NAME = "We Match";
+export const DEMO_BASE_URL = "https://demo.v2ai.org/wematch";
 
 // 标语和站点描述随语言变，见 lib/i18n/dict/*.ts 的 brand.slogan / brand.metaDescription
 

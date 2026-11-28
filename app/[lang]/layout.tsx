@@ -3,7 +3,7 @@ import Script from "next/script";
 import { Suspense } from "react";
 import { ThemeApplier } from "@/components/theme-toggle";
 import { NavTracker } from "@/components/page-header";
-import { BRAND_NAME } from "@/lib/brand";
+import { BRAND_NAME, DEMO_BASE_URL } from "@/lib/brand";
 import { DEFAULT_LOCALE, HTML_LANG, LOCALES, isLocale } from "@/lib/i18n/config";
 import { I18nProvider } from "@/lib/i18n/client";
 import { getDict, getLocale, uiDictFor } from "@/lib/i18n/server";
@@ -15,9 +15,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const dict = uiDictFor(isLocale(lang) ? lang : DEFAULT_LOCALE);
   return {
-    metadataBase: new URL(
-      process.env.SITE_ORIGIN ?? "https://wematch.v2ai.org",
-    ),
+    metadataBase: new URL(process.env.SITE_ORIGIN || DEMO_BASE_URL),
     title: {
       default: BRAND_NAME,
       template: `%s · ${BRAND_NAME}`,

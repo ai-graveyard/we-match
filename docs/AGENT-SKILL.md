@@ -113,7 +113,7 @@ skills/we-match/
 
 `SKILL.md` 要点：
 
-- **配置**：读环境变量 `WEMATCH_API_KEY`（必填）和 `WEMATCH_BASE_URL`（默认官方站点，自部署用户改这里）。Key 缺失时引导用户去 `/me?section=agent` 生成；用户可直接提供给 Agent 代为配置，配置后不主动回显到后续输出或日志。
+- **配置**：读环境变量 `WEMATCH_API_KEY`（必填）和 `WEMATCH_BASE_URL`（默认 `https://demo.v2ai.org/wematch`，自部署用户改这里）。Key 缺失时引导用户去 `/me?section=agent` 生成；用户可直接提供给 Agent 代为配置，配置后不主动回显到后续输出或日志。
 - **调用方式**：通过 Bash 调 `curl`，给出每个端点的示例。
 - **常用工作流**（Skill 的核心价值，把多步 API 编排写成剧本）：
   - 「帮我看看广场上有没有能对上我需求的人」→ 拉本人开放需求 → 调 `/matches?need=<id>` → 结合端侧画像判断并汇总候选名片；
@@ -124,7 +124,7 @@ skills/we-match/
 
 ### 4.2 分发（链接自助安装）
 
-- 正式部署域名：`wematch.v2ai.org`。
+- [在线演示](https://demo.v2ai.org/wematch)和 [Skill 安装说明](https://demo.v2ai.org/wematch/skill)。
 - **主路径——发链接给 Agent 自装**：站点提供公开端点 `GET /skill`，返回给 Agent 看的 Markdown 安装说明（下载 zip、解压到 `~/.claude/skills/`、配置环境变量、curl 验证，优先使用固定 `SITE_ORIGIN`，未配时才回退请求头）。Agent 标签页给用户一句可复制的话：「帮我安装 We Match 的官方 Skill，安装说明见 `<站点>/skill`」，用户发给 Agent 即完成安装，无需手动下载。
 - 兜底路径：Agent 标签页保留 zip 手动下载链接。Skill 源码在本仓库 `skills/we-match/`，构建时打包 zip 放进 `public/`。
 - 安装说明允许用户把 Key 直接提供给 Agent 代为配置；配置后 Agent 不主动回显明文。

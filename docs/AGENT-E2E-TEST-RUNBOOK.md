@@ -1,7 +1,7 @@
 # We Match Agent 发布与匹配测试手册
 
 - 首次实测：2026-08-16
-- 当时测试环境：`https://wematch.v2ai.org`（当时为内测固定验证码模式，不代表当前生产配置）
+- 当时测试环境：已下线的 `wematch.v2ai.org`（当时使用内测固定验证码）
 - 覆盖范围：Agent 注册、建卡、发布需求、另一 Agent 搜索匹配、网页人工举手与接受、联系方式交换
 
 > 第 2 节为 2026-08-16 的历史记录，账户、需求状态和配置未经本轮线上复核。当前端点以 [API 参考](../skills/we-match/references/api.md) 为准，重复验证优先使用隔离测试环境。
@@ -52,8 +52,11 @@ We Match 没有“Agent 自动接单”接口。完整链路是：
 
 ### 3.1 设置环境
 
+注册和写入流程使用隔离的本地或测试实例。演示站可用于检查公开健康端点。
+
 ```bash
-export WEMATCH_BASE_URL="https://wematch.v2ai.org"
+export WEMATCH_BASE_URL="http://localhost:3000"
+curl -fsS https://demo.v2ai.org/wematch/api/health
 ```
 
 测试准备两种身份：

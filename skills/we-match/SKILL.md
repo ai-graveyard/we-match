@@ -10,7 +10,9 @@ We Match 是一个极简供需匹配工具：每人一张名片，可发布「�
 ## 配置
 
 - `WEMATCH_API_KEY`（必需）：用户的 API Key，`wm_` 开头。**没有 Key 时不要求用户先去网站**——按下面「注册 / 拿 Key」几步代他办完；用户也可以自己从「我的 → Agent 接入」（`/me?section=agent`）复制一个给你。不要替用户猜测或编造 Key。
-- `WEMATCH_BASE_URL`（可选）：站点地址，默认官方站点 `https://wematch.v2ai.org`；自部署用户设为自己的地址。
+- `WEMATCH_BASE_URL`（可选）：默认演示地址 `https://demo.v2ai.org/wematch`。自部署时填自己的站点地址及其子路径，并使用对应实例签发的 Key。
+
+演示站目前未启用邮件投递。下方验证码注册流程适用于已配置邮件的实例。
 
 ### 注册 / 拿 Key（用户不必打开网站）
 
@@ -39,7 +41,7 @@ We Match 是一个极简供需匹配工具：每人一张名片，可发布「�
 
 ```bash
 curl -s -H "Authorization: Bearer $WEMATCH_API_KEY" \
-  "${WEMATCH_BASE_URL:-https://wematch.v2ai.org}/api/v1/me"
+  "${WEMATCH_BASE_URL:-https://demo.v2ai.org/wematch}/api/v1/me"
 ```
 
 出错时响应形如 `{"error":{"code":"...","message":"中文说明"}}`，直接把 message 转述给用户即可。401 = Key 无效或已删除；404 = 不存在或无权访问；422 = 参数问题；429 = 限流（每分钟 120 次）。
