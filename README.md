@@ -4,7 +4,7 @@
 
 极简供需匹配工具：每人一张名片，可发布「我需要 / 我提供」到公开广场或组织；通过浏览、搜索和结构化候选找到人，由用户在网页举手、接受并交换联系方式。Agent 可代办注册、维护名片和需求、筛选候选。
 
-[在线演示](https://demo.v2ai.org/wematch) · [官方网站](https://wematch.v2ai.org)
+[在线演示](https://demo.v2ai.org/wematch)
 
 - 产品文档：[docs/PRD.md](docs/PRD.md)（当前功能与边界，已同步 2026-10-03 代码）
 - 设计规范：[docs/DESIGN.md](docs/DESIGN.md)
@@ -80,7 +80,7 @@ pnpm db:seed
 | `ADMIN_EMAILS` | 管理后台登录邮箱白名单，逗号分隔。生产必配；未配时仅开发环境放行 |
 | `MAIL_PROVIDER` | 邮件通道：`log`（默认，验证码打日志）或 `resend`。**生产必须配 `resend`**，否则用户收不到验证码 |
 | `RESEND_API_KEY` | Resend API Key（`MAIL_PROVIDER=resend` 时必填） |
-| `MAIL_FROM` | 发信人，域名须已在 Resend 验证过，如 `We Match <noreply@wematch.v2ai.org>` |
+| `MAIL_FROM` | 发信人，域名须已在 Resend 验证过，如 `We Match <noreply@example.com>` |
 | `BETA_MODE` | 内测模式，`1` 时验证码固定 `888888`；不填或其他值均关闭。**开着等于任何人可以登录成任何人**，正式对外绝不能设为 `1` |
 | `QUOTA_P4_MODE` | P4 反滥用惩罚阶梯执行模式：`shadow`（默认，只观测写 `quota_penalty_shadow` 事件、不降额）或 `enforce`（真正降额）。先在 shadow 下核对没误伤真实用户，再切 `enforce` |
 | `SITE_ORIGIN` | 对外站点 origin。安装指令优先使用它；连接通知邮件必须有有效固定值才发送，不回退到请求头。CI smoke check 另读取同名 GitHub Secret |
@@ -119,7 +119,7 @@ export ADMIN_EMAILS="you@example.com"
 
 ```bash
 curl -s -H "Authorization: Bearer $WEMATCH_API_KEY" \
-  "${WEMATCH_BASE_URL:-https://wematch.v2ai.org}/api/v1/me"
+  "${WEMATCH_BASE_URL:-https://demo.v2ai.org/wematch}/api/v1/me"
 ```
 
 ## 部署
