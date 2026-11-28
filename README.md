@@ -4,14 +4,14 @@
 
 极简供需匹配工具：每人一张名片，可发布「我需要 / 我提供」到公开广场或组织；通过浏览、搜索和结构化候选找到人，由用户在网页举手、接受并交换联系方式。Agent 可代办注册、维护名片和需求、筛选候选。
 
+[在线演示](https://demo.v2ai.org/wematch) · [官方网站](https://wematch.v2ai.org)
+
 - 产品文档：[docs/PRD.md](docs/PRD.md)（当前功能与边界，已同步 2026-10-03 代码）
 - 设计规范：[docs/DESIGN.md](docs/DESIGN.md)
 - 产品优化与下一阶段验证：[docs/PRODUCT-VALIDATION.md](docs/PRODUCT-VALIDATION.md)（首次发布、候选发现、连接邮件、七天结果与小范围运营实验）
 - Agent / 开放 API 方案：[docs/AGENT-SKILL.md](docs/AGENT-SKILL.md)，接口清单见 [skills/we-match/references/api.md](skills/we-match/references/api.md)
 - 额度与反滥用：[docs/QUOTA.md](docs/QUOTA.md)（发布/举手/接受、赚回及 P4 降额已实现；默认 shadow，未落地规则单列）
 - 重构蓝图：[docs/REFACTOR.md](docs/REFACTOR.md)（当前分层、例外与剩余差距）
-
-官方站点：https://wematch.v2ai.org
 
 ## 当前功能
 
